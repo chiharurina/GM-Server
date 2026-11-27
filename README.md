@@ -102,6 +102,33 @@ Everything lives under `rr/<room>/<device>/...`.
 
 Commands are never retained, so they can't replay when a device reconnects.
 
+### Lighting controls
+
+The Lighting Controls panel publishes validated JSON commands to the lighting
+bridge:
+
+| Topic | Payload | Purpose |
+|---|---|---|
+| `lighting/master/command` | `{"target":255,"command":"red","command_id":24}` | IR remote command, forwarded by the master over ESP-NOW |
+| `lighting/master/RFcommand` | `{"target":255,"command":"strobe","command_id":3}` | RF remote command, forwarded by the master over ESP-NOW |
+
+IR and RF targets may be `1` through `4`, or `255` for all groups. Each RF
+RemoteClone is configured with its room group ID and ignores commands for the
+other rooms.
+
+### Holy Grail tile position
+
+The Temple Room subscribes to `holygrail/radar/telemetry`. The 12 named sensor
+values are displayed as 12 rows, with the active column selected by distance:
+`10–50 cm`, `50–90 cm`, or `90–130 cm`. Values outside those ranges, including
+zero/no-return readings, are shown as no detected player position.
+The visual row labels remain Sensor 1 through Sensor 12; their physical order
+is A2, A4, A1, A3, A6, A5, B1, B2, B4, B6, B3, B5.
+
+The Temple Room also displays the latest raw Lost Ark ADC reading from
+`thelostark/ads1232/raw`, including the hexadecimal representation when the
+master provides it.
+
 ## What the page shows
 
 - **Badge (top right):** CONNECTED, BROKER: OFFLINE, or SERVER: OFFLINE.
